@@ -214,6 +214,7 @@ section.s .intro{color:var(--muted);margin:12px 0 0}
 @media (max-width:600px){.gallery{columns:2;column-gap:12px}.snap{margin-bottom:12px}.snap-btn{padding:5px 5px 16px}.lb-prev{left:6px}.lb-next{right:6px}.lb-close{top:6px;right:6px}}
 @media (prefers-reduced-motion:reduce){.snap-btn{transition:none}}
 .opt-tag{font-weight:600;letter-spacing:.08em;text-transform:none;color:var(--muted)}
+.deadline{font-weight:800;color:var(--hibiscus);background:var(--petal);padding:3px 8px;border-radius:3px;white-space:nowrap}
 .recommended{border-color:var(--marigold)}
 .grid2>.panel:last-child:nth-child(odd){grid-column:1/-1}
 .important .panel{border-top:3px solid var(--hibiscus)}
@@ -1007,7 +1008,7 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
 
 <section class="s" id="rsvp">
   <div class="wrap">
-    <div class="eyebrow">Please reply by <span data-cfg="rsvpBy">1 February 2027</span></div>
+    <div class="eyebrow">Please reply by <strong class="deadline" data-cfg="rsvpBy">1 February 2027</strong></div>
     <h2>RSVP</h2>
     <p class="intro col">One RSVP per household or travelling group. Add everyone you're replying for, including children, and tell us about any dietary needs or allergies so the kitchen can plan. You can come back and update it any time before the deadline by sending it again with the same email address.</p>
     <div id="rsvp-state" class="status info" style="margin-top:20px">Loading the RSVP form…</div>
