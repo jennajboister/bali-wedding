@@ -225,6 +225,7 @@ section.s .intro{color:var(--muted);margin:12px 0 0}
 .emails{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:4px}
 .emails li{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;user-select:all;word-break:break-all}
 .rates .btnrow{align-items:center;margin-top:14px}
+.pay-note{margin-top:14px !important}
 .recommended{border-color:var(--marigold)}
 .grid2>.panel:last-child:nth-child(odd){grid-column:1/-1}
 .important .panel{border-top:3px solid var(--hibiscus)}
@@ -1212,7 +1213,7 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
         </table></div>
         <p class="note">You can use websites like <a href="https://www.travelex.com.au/rates" target="_blank" rel="noopener">Travelex</a> or <a href="https://www.travelmoneyoz.com/" target="_blank" rel="noopener">Travel Money Oz</a> to see what it works out at in AUD.</p>
         <h4>How to book at these rates</h4>
-        <p>If you want to go ahead and book using these rates directly with the hotel, please fill out the booking form and email it to <strong>all</strong> of these email addresses:</p>
+        <p>If you want to go ahead and book using these rates directly with the hotel, please download and fill out the booking form (a Word document), then email it to <strong>all</strong> of these email addresses:</p>
         <ul class="emails">
           <li>Metalia.yanti@accor.com</li>
           <li>Ferry.sanjaya@accor.com</li>
@@ -1220,11 +1221,12 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
           <li>HC150-RE1@accor.com</li>
         </ul>
         <div class="btnrow">
-          <span class="placeholder" id="booking-form-link">Booking form coming soon</span>
+          <a class="btn" id="booking-form-link" href="files/NDBH-wedding-booking-form-Jenna-Mat.docx" download>Download booking form</a>
           <a class="btn ghost" href="mailto:Metalia.yanti@accor.com,Ferry.sanjaya@accor.com,Tri.handayani@accor.com,HC150-RE1@accor.com?subject=Wedding%20group%20rate%20booking%20-%20Jenna%20%26%20Mathew%2C%2010%20July%202027">Email the hotel</a>
           <button type="button" class="btn ghost" id="copy-emails">Copy all 4 emails</button>
           <span class="note" id="copy-emails-msg" aria-live="polite"></span>
         </div>
+        <p class="note pay-note">The hotel asks for a 50% deposit to secure your room, paid by bank transfer or a credit card payment link they'll send you. Before transferring any money, double-check the bank details with the hotel by email, and never act on payment details sent from any other address.</p>
       </div>
       <div class="meta"><span class="price" data-level="3" title="High-end" aria-label="Price: High-end"><i>$</i><i>$</i><i>$</i><i>$</i></span><a class="weblink" href="https://www.nusaduahotel.com/" target="_blank" rel="noopener">Discover the hotel</a></div>
     </div>
