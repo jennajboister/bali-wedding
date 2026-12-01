@@ -215,6 +215,16 @@ section.s .intro{color:var(--muted);margin:12px 0 0}
 @media (prefers-reduced-motion:reduce){.snap-btn{transition:none}}
 .opt-tag{font-weight:600;letter-spacing:.08em;text-transform:none;color:var(--muted)}
 .deadline{font-weight:800;color:var(--hibiscus);background:var(--petal);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.rates{margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--line)}
+.rates h4{font:700 .8rem var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--hibiscus);margin:18px 0 8px}
+.rates h4:first-child{margin-top:0}
+.rates p{margin:0 0 10px}
+.rate-table-wrap{overflow-x:auto;margin:6px 0 12px;border:1px solid var(--line);border-radius:var(--r)}
+.rate-table{min-width:460px;font-size:.95rem}
+.rate-table td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.emails{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:4px}
+.emails li{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;user-select:all;word-break:break-all}
+.rates .btnrow{align-items:center;margin-top:14px}
 .recommended{border-color:var(--marigold)}
 .grid2>.panel:last-child:nth-child(odd){grid-column:1/-1}
 .important .panel{border-top:3px solid var(--hibiscus)}
@@ -1188,7 +1198,34 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
     <div class="panel area recommended" style="margin-top:24px">
       <h3>Nusa Dua Beach Hotel &amp; Spa <small>Our recommended stay</small></h3>
       <p>Five-star beachfront resort with three pools (including an adults-only pool), a kids' club, a spa and four restaurants, right on the beach, and is of course the wedding venue!</p>
-      <p><span class="placeholder">Group rate and booking code coming soon</span></p>
+      <div class="rates">
+        <h4>Our discounted wedding rates</h4>
+        <p>The hotel has provided us with discounted rates:</p>
+        <div class="rate-table-wrap"><table class="rate-table">
+          <thead><tr><th scope="col">Room</th><th scope="col">Rate per room, per night</th><th scope="col">Includes</th></tr></thead>
+          <tbody>
+            <tr><td>Superior Room</td><td class="num">Rp 3,200,000 net</td><td>Breakfast for 2</td></tr>
+            <tr><td>Premier Room</td><td class="num">Rp 3,600,000 net</td><td>Breakfast for 2</td></tr>
+            <tr><td>Palace Club Room</td><td class="num">Rp 4,600,000 net</td><td>Palace Club services for 2</td></tr>
+            <tr><td>Palace Club Suite</td><td class="num">Rp 6,000,000 net</td><td>Palace Club services for 2</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">You can use websites like <a href="https://www.travelex.com.au/rates" target="_blank" rel="noopener">Travelex</a> or <a href="https://www.travelmoneyoz.com/" target="_blank" rel="noopener">Travel Money Oz</a> to see what it works out at in AUD.</p>
+        <h4>How to book at these rates</h4>
+        <p>If you want to go ahead and book using these rates directly with the hotel, please fill out the booking form and email it to <strong>all</strong> of these email addresses:</p>
+        <ul class="emails">
+          <li>Metalia.yanti@accor.com</li>
+          <li>Ferry.sanjaya@accor.com</li>
+          <li>Tri.handayani@accor.com</li>
+          <li>HC150-RE1@accor.com</li>
+        </ul>
+        <div class="btnrow">
+          <span class="placeholder" id="booking-form-link">Booking form coming soon</span>
+          <a class="btn ghost" href="mailto:Metalia.yanti@accor.com,Ferry.sanjaya@accor.com,Tri.handayani@accor.com,HC150-RE1@accor.com?subject=Wedding%20group%20rate%20booking%20-%20Jenna%20%26%20Mathew%2C%2010%20July%202027">Email the hotel</a>
+          <button type="button" class="btn ghost" id="copy-emails">Copy all 4 emails</button>
+          <span class="note" id="copy-emails-msg" aria-live="polite"></span>
+        </div>
+      </div>
       <div class="meta"><span class="price" data-level="3" title="High-end" aria-label="Price: High-end"><i>$</i><i>$</i><i>$</i><i>$</i></span><a class="weblink" href="https://www.booking.com/hotel/id/nusa-dua-beach-spa.html" target="_blank" rel="noopener">Book now</a></div>
     </div>
     <div class="grid2 hotels">
@@ -1444,6 +1481,17 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
   document.getElementById("lb-next").addEventListener("click",()=>show(cur+1));
   dlg.addEventListener("click",e=>{if(e.target===dlg) dlg.close()});
   dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft") show(cur-1); if(e.key==="ArrowRight") show(cur+1)});
+})();
+</script>
+
+<script>
+(function(){
+  const b=document.getElementById("copy-emails"), m=document.getElementById("copy-emails-msg"); if(!b) return;
+  const list=[...document.querySelectorAll(".emails li")].map(l=>l.textContent.trim()).join(", ");
+  b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(list); m.textContent="Copied. Paste them into the To: field."}
+    catch(e){const r=document.createRange(); r.selectNodeContents(document.querySelector(".emails")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); m.textContent="Selected. Press Ctrl/Cmd + C to copy."}
+  });
 })();
 </script>
 </body>
