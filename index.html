@@ -1005,6 +1005,91 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
 
 <main>
 
+<section class="s" id="rsvp">
+  <div class="wrap">
+    <div class="eyebrow">Please reply by <span data-cfg="rsvpBy">1 February 2027</span></div>
+    <h2>RSVP</h2>
+    <p class="intro col">One RSVP per household or travelling group. Add everyone you're replying for, including children, and tell us about any dietary needs or allergies so the kitchen can plan. You can come back and update it any time before the deadline by sending it again with the same email address.</p>
+    <div id="rsvp-state" class="status info" style="margin-top:20px">Loading the RSVP form…</div>
+    <form id="rsvp-form" novalidate="">
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="row">
+          <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name" required=""></div>
+          <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email"></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="field"><label for="f-phone">Mobile <span class="hint">(for WhatsApp updates)</span></label><input type="tel" id="f-phone" autocomplete="tel"></div>
+          <div class="field"><span class="lbl">Will you be joining us?</span>
+            <div class="choice" role="radiogroup">
+              <label><input type="radio" name="attending" id="f-att-yes" value="yes"> Joyfully yes</label>
+              <label><input type="radio" name="attending" id="f-att-no" value="no"> Sadly no</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="guests-fs">
+        <legend>Who's coming &amp; dietary needs</legend>
+        <div id="guests"></div>
+        <div class="btnrow" style="margin-top:16px"><button type="button" class="btn ghost" id="add-guest">+ Add another guest</button></div>
+        <div class="field welcome-q"><span class="lbl">Joining the Welcome Dinner? <span class="hint">(6th July, Jimbaran Beach Cafe)</span></span>
+          <div class="choice">
+            <label><input type="radio" name="welcome" id="f-wel-yes" value="yes"> Yes</label>
+            <label><input type="radio" name="welcome" id="f-wel-no" value="no"> No</label>
+            <label><input type="radio" name="welcome" id="f-wel-unsure" value="unsure"> Unsure</label>
+          </div>
+          <div class="row wel-count" id="wel-count" hidden>
+            <div class="field"><label for="f-wel-adults">How many adults?</label><select id="f-wel-adults"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+            <div class="field"><label for="f-wel-kids">How many kids?</label><select id="f-wel-kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+          </div>
+        </div>
+        <div class="field extra-q"><span class="lbl">Joining the Bucks party? <span class="hint">(7th July)</span></span>
+          <div class="choice">
+            <label><input type="radio" name="bucks" id="f-buck-yes" value="yes"> Yes</label>
+            <label><input type="radio" name="bucks" id="f-buck-no" value="no"> No</label>
+            <label><input type="radio" name="bucks" id="f-buck-unsure" value="unsure"> Unsure</label>
+          </div>
+        </div>
+        <div class="field extra-q"><span class="lbl">Joining the Hens party? <span class="hint">(8th July)</span></span>
+          <div class="choice">
+            <label><input type="radio" name="hens" id="f-hen-yes" value="yes"> Yes</label>
+            <label><input type="radio" name="hens" id="f-hen-no" value="no"> No</label>
+            <label><input type="radio" name="hens" id="f-hen-unsure" value="unsure"> Unsure</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="travel-fs">
+        <legend>Travel plans <span class="opt">(Optional)</span></legend>
+        <div class="row">
+          <div class="field"><label for="f-arrive">Arriving in Bali <span class="hint">(if you know)</span></label><input type="date" id="f-arrive"></div>
+          <div class="field"><label for="f-depart">Leaving Bali</label><input type="date" id="f-depart"></div>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="f-stay">Accommodation</label>
+          <select id="f-stay">
+            <option value="">Choose one</option>
+            <option>Planning to stay at the recommended hotel</option>
+            <option>Booking our own place</option>
+            <option>Interested in sharing a villa with others</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The fun bits <span class="opt">(Optional)</span></legend>
+        <div class="field"><label for="f-song">A song that will get you on the dance floor</label><input type="text" id="f-song"></div>
+        <div class="field" style="margin-top:14px"><label for="f-msg">Anything else we should know, or a note for us</label><textarea id="f-msg"></textarea></div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input type="text" id="f-website" tabindex="-1" autocomplete="off"></div>
+      <div id="form-msg" hidden=""></div>
+      <div class="btnrow"><button type="submit" class="btn" id="submit-btn">Send RSVP</button></div>
+    </form>
+  </div>
+</section>
+
 <section class="s" id="story">
   <div class="wrap story-grid">
     <div class="story-text">
@@ -1158,91 +1243,6 @@ body.editing .url-input{display:block;width:100%;font:inherit;font-size:.85rem;c
       <div class="panel"><h3>Food, water &amp; mosquitoes</h3><ul><li>Use bottled or filtered water for drinking and brushing teeth.</li><li>Stick to busy places for food, and pack rehydration sachets in case of an upset tummy.</li><li>Dengue is spread by mosquitoes. Use a child-safe repellent, especially at dawn and dusk, and dress kids in light long sleeves in the evening.</li></ul></div>
       <div class="panel"><h3>Getting around &amp; gear</h3><ul><li>Kids don't need car seats when travelling in Bali, but you can hire drivers who have them. Just ask when you book.</li><li>Footpaths are often uneven, so a baby carrier can be easier than a pram.</li><li>Nappies, wipes and snacks are easy to buy at large supermarkets, but bring your usual formula.</li><li>Many Nusa Dua resorts have kids' clubs and can arrange babysitting, so ask when you book.</li></ul></div>
     </div>
-  </div>
-</section>
-
-<section class="s" id="rsvp">
-  <div class="wrap">
-    <div class="eyebrow">Please reply by <span data-cfg="rsvpBy">1 February 2027</span></div>
-    <h2>RSVP</h2>
-    <p class="intro col">One RSVP per household or travelling group. Add everyone you're replying for, including children, and tell us about any dietary needs or allergies so the kitchen can plan. You can come back and update it any time before the deadline by sending it again with the same email address.</p>
-    <div id="rsvp-state" class="status info" style="margin-top:20px">Loading the RSVP form…</div>
-    <form id="rsvp-form" novalidate="">
-      <fieldset>
-        <legend>Your details</legend>
-        <div class="row">
-          <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name" required=""></div>
-          <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email"></div>
-        </div>
-        <div class="row" style="margin-top:14px">
-          <div class="field"><label for="f-phone">Mobile <span class="hint">(for WhatsApp updates)</span></label><input type="tel" id="f-phone" autocomplete="tel"></div>
-          <div class="field"><span class="lbl">Will you be joining us?</span>
-            <div class="choice" role="radiogroup">
-              <label><input type="radio" name="attending" id="f-att-yes" value="yes"> Joyfully yes</label>
-              <label><input type="radio" name="attending" id="f-att-no" value="no"> Sadly no</label>
-            </div>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset id="guests-fs">
-        <legend>Who's coming &amp; dietary needs</legend>
-        <div id="guests"></div>
-        <div class="btnrow" style="margin-top:16px"><button type="button" class="btn ghost" id="add-guest">+ Add another guest</button></div>
-        <div class="field welcome-q"><span class="lbl">Joining the Welcome Dinner? <span class="hint">(6th July, Jimbaran Beach Cafe)</span></span>
-          <div class="choice">
-            <label><input type="radio" name="welcome" id="f-wel-yes" value="yes"> Yes</label>
-            <label><input type="radio" name="welcome" id="f-wel-no" value="no"> No</label>
-            <label><input type="radio" name="welcome" id="f-wel-unsure" value="unsure"> Unsure</label>
-          </div>
-          <div class="row wel-count" id="wel-count" hidden>
-            <div class="field"><label for="f-wel-adults">How many adults?</label><select id="f-wel-adults"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-            <div class="field"><label for="f-wel-kids">How many kids?</label><select id="f-wel-kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-          </div>
-        </div>
-        <div class="field extra-q"><span class="lbl">Joining the Bucks party? <span class="hint">(7th July)</span></span>
-          <div class="choice">
-            <label><input type="radio" name="bucks" id="f-buck-yes" value="yes"> Yes</label>
-            <label><input type="radio" name="bucks" id="f-buck-no" value="no"> No</label>
-            <label><input type="radio" name="bucks" id="f-buck-unsure" value="unsure"> Unsure</label>
-          </div>
-        </div>
-        <div class="field extra-q"><span class="lbl">Joining the Hens party? <span class="hint">(8th July)</span></span>
-          <div class="choice">
-            <label><input type="radio" name="hens" id="f-hen-yes" value="yes"> Yes</label>
-            <label><input type="radio" name="hens" id="f-hen-no" value="no"> No</label>
-            <label><input type="radio" name="hens" id="f-hen-unsure" value="unsure"> Unsure</label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset id="travel-fs">
-        <legend>Travel plans <span class="opt">(Optional)</span></legend>
-        <div class="row">
-          <div class="field"><label for="f-arrive">Arriving in Bali <span class="hint">(if you know)</span></label><input type="date" id="f-arrive"></div>
-          <div class="field"><label for="f-depart">Leaving Bali</label><input type="date" id="f-depart"></div>
-        </div>
-        <div class="field" style="margin-top:14px"><label for="f-stay">Accommodation</label>
-          <select id="f-stay">
-            <option value="">Choose one</option>
-            <option>Planning to stay at the recommended hotel</option>
-            <option>Booking our own place</option>
-            <option>Interested in sharing a villa with others</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The fun bits <span class="opt">(Optional)</span></legend>
-        <div class="field"><label for="f-song">A song that will get you on the dance floor</label><input type="text" id="f-song"></div>
-        <div class="field" style="margin-top:14px"><label for="f-msg">Anything else we should know, or a note for us</label><textarea id="f-msg"></textarea></div>
-      </fieldset>
-
-      <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input type="text" id="f-website" tabindex="-1" autocomplete="off"></div>
-      <div id="form-msg" hidden=""></div>
-      <div class="btnrow"><button type="submit" class="btn" id="submit-btn">Send RSVP</button></div>
-    </form>
   </div>
 </section>
 
